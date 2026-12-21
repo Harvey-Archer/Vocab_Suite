@@ -1,0 +1,14 @@
+{
+  "app": "VocabSuite",
+  "version": "2.6.6-synapse-path-horizontal-fix",
+  "exportDate": "2026-07-17T12:00:00.000Z",
+  "pairs": [
+    {
+      "id": "a1b2c3d",
+      "imgData": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADklEQVQI12P4z8BQDwAEgAF/QualIQAAAABJRU5ErkJggg==",
+      "vocab": "Apple"
+    }
+  ],
+  "scrambleExtraWords": [],
+  "scrambleDifficulty": "easy"
+}

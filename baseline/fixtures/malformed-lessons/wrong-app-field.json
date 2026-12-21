@@ -1,0 +1,11 @@
+{
+  "app": "UnknownApp",
+  "version": "1.0",
+  "pairs": [
+    {
+      "id": "x",
+      "imgData": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADklEQVQI12P4z8BQDwAEgAF/QualIQAAAABJRU5ErkJggg==",
+      "vocab": "test"
+    }
+  ]
+}

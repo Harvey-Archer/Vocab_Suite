@@ -1,0 +1,19 @@
+{
+  "app": "VocabSuite",
+  "version": "2.6.6-synapse-path-horizontal-fix",
+  "exportDate": "2026-07-17T12:00:00.000Z",
+  "pairs": [
+    {
+      "id": "sp1abcd",
+      "imgData": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADklEQVQI12P4z8BQDwAEgAF/QualIQAAAABJRU5ErkJggg==",
+      "vocab": "¡Hola! ¿Cómo estás?"
+    },
+    {
+      "id": "sp2abcd",
+      "imgData": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADklEQVQI12NgYPj/HwADBwF/oPbuWQAAAABJRU5ErkJggg==",
+      "vocab": "こんにちは"
+    }
+  ],
+  "scrambleExtraWords": ["ñ", "ç", "ä"],
+  "scrambleDifficulty": "hard"
+}

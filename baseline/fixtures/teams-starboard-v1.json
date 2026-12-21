@@ -1,0 +1,14 @@
+[
+  {
+    "id": "tab1234",
+    "name": "Alpha",
+    "color": "#ffd166",
+    "stars": 5
+  },
+  {
+    "id": "tcd5678",
+    "name": "Bravo",
+    "color": "#ef476f",
+    "stars": 12
+  }
+]

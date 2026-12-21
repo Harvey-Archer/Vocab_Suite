@@ -1,0 +1,69 @@
+{
+  "app": "VocabSuite",
+  "version": "2.6.6-synapse-path-horizontal-fix",
+  "exportDate": "2026-07-17T12:00:00.000Z",
+  "pairs": [
+    {
+      "id": "mr00001",
+      "imgData": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADklEQVQI12P4z8BQDwAEgAF/QualIQAAAABJRU5ErkJggg==",
+      "vocab": "Word 1"
+    },
+    {
+      "id": "mr00002",
+      "imgData": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADklEQVQI12NgYPj/HwADBwF/oPbuWQAAAABJRU5ErkJggg==",
+      "vocab": "Word 2"
+    },
+    {
+      "id": "mr00003",
+      "imgData": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADklEQVQI12P4z8BQDwAEgAF/QualIQAAAABJRU5ErkJggg==",
+      "vocab": "Word 3"
+    },
+    {
+      "id": "mr00004",
+      "imgData": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADklEQVQI12NgYPj/HwADBwF/oPbuWQAAAABJRU5ErkJggg==",
+      "vocab": "Word 4"
+    },
+    {
+      "id": "mr00005",
+      "imgData": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADklEQVQI12P4z8BQDwAEgAF/QualIQAAAABJRU5ErkJggg==",
+      "vocab": "Word 5"
+    },
+    {
+      "id": "mr00006",
+      "imgData": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADklEQVQI12NgYPj/HwADBwF/oPbuWQAAAABJRU5ErkJggg==",
+      "vocab": "Word 6"
+    },
+    {
+      "id": "mr00007",
+      "imgData": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADklEQVQI12P4z8BQDwAEgAF/QualIQAAAABJRU5ErkJggg==",
+      "vocab": "Word 7"
+    },
+    {
+      "id": "mr00008",
+      "imgData": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADklEQVQI12NgYPj/HwADBwF/oPbuWQAAAABJRU5ErkJggg==",
+      "vocab": "Word 8"
+    },
+    {
+      "id": "mr00009",
+      "imgData": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADklEQVQI12P4z8BQDwAEgAF/QualIQAAAABJRU5ErkJggg==",
+      "vocab": "Word 9"
+    },
+    {
+      "id": "mr00010",
+      "imgData": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADklEQVQI12NgYPj/HwADBwF/oPbuWQAAAABJRU5ErkJggg==",
+      "vocab": "Word 10"
+    },
+    {
+      "id": "mr00011",
+      "imgData": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADklEQVQI12P4z8BQDwAEgAF/QualIQAAAABJRU5ErkJggg==",
+      "vocab": "Word 11"
+    },
+    {
+      "id": "mr00012",
+      "imgData": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADklEQVQI12NgYPj/HwADBwF/oPbuWQAAAABJRU5ErkJggg==",
+      "vocab": "Word 12"
+    }
+  ],
+  "scrambleExtraWords": [],
+  "scrambleDifficulty": "medium"
+}

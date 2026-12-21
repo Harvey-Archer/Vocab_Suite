@@ -1,0 +1,17 @@
+{
+  "app": "VocabSuite",
+  "version": "2.6.6",
+  "exportDate": "2026-07-17T12:00:00.000Z",
+  "pairs": [
+    {
+      "id": "noimg1",
+      "vocab": "NoImage"
+    },
+    {
+      "id": "noimg2",
+      "vocab": "AlsoNoImage"
+    }
+  ],
+  "scrambleExtraWords": [],
+  "scrambleDifficulty": "easy"
+}
