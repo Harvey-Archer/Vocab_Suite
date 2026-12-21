@@ -1,0 +1,1608 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <!-- 
+    GENERATED FILE.
+    Do not edit dist output directly.
+    Edit the source under src/ and run the production build.
+  -->
+    <title>Classroom Vocabulary Game Suite 3.0.3</title>
+    <meta name="app-version" content="3.0.3" />
+    <meta name="app-version-date" content="2026-12-21" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles/base.css" />
+    <link rel="stylesheet" href="./styles/app-switcher.css" />
+    <link rel="stylesheet" href="./styles/shared-ui.css" />
+    <link rel="stylesheet" href="./styles/utilities.css" />
+    <link rel="stylesheet" href="./styles/memory.css" />
+    <link rel="stylesheet" href="./styles/scramble.css" />
+    <link rel="stylesheet" href="./styles/synapse.css" />
+    <link rel="stylesheet" href="./styles/teams.css" />
+  </head>
+  <body data-app-version="3.0.3">
+    <!-- Classroom Vocabulary Game Suite | Version: 3.0.3 | Date: 2026-12-21 -->
+    <div id="mainToast" class="main-toast" role="alert" aria-live="assertive"></div>
+
+    <!-- App Navigation -->
+    <div id="appSwitcher">
+      <button class="switcher-btn active" data-target="memoryApp" aria-current="page">
+        Memory Game
+      </button>
+      <button class="switcher-btn" data-target="teamsApp">Teams</button>
+      <button
+        class="switcher-btn about-switcher-btn"
+        id="aboutAppBtn"
+        type="button"
+        aria-haspopup="dialog"
+        aria-expanded="false"
+      >
+        About
+      </button>
+    </div>
+
+    <!-- Memory Game App -->
+    <div id="memoryApp">
+      <div class="app" role="application" aria-label="Vocabulary Memory Game">
+        <header>
+          <div class="logo" aria-hidden="true">
+            <!-- simple futuristic glyph -->
+            <svg
+              width="34"
+              height="34"
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <rect x="3" y="3" width="18" height="18" rx="4" fill="url(#g)" />
+              <defs>
+                <linearGradient id="g" x1="0" x2="1">
+                  <stop offset="0" stop-color="#6be7ff" />
+                  <stop offset="1" stop-color="#7a5cff" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div>
+            <h1>Vocabulary Memory</h1>
+            <p class="lead">
+              Upload images, assign words, then play a refined picture ↔ vocabulary memory game.
+            </p>
+          </div>
+        </header>
+
+        <div class="top">
+          <div class="panel" aria-labelledby="setup-heading">
+            <div
+              style="
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                justify-content: space-between;
+                flex-wrap: wrap;
+              "
+            >
+              <div>
+                <div class="controls" role="group" aria-label="Upload controls">
+                  <label class="file-btn" title="Upload images">
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      style="opacity: 0.95"
+                    >
+                      <path
+                        d="M12 3v10"
+                        stroke="#021026"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <path
+                        d="M8 7l4-4 4 4"
+                        stroke="#021026"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                    <span style="color: var(--accent)">Choose Images</span>
+                    <input
+                      id="fileInput"
+                      type="file"
+                      accept="image/*"
+                      multiple
+                      aria-label="Choose images to upload"
+                    />
+                  </label>
+
+                  <button id="shufflePairs" class="btn" title="Shuffle pairs">Shuffle</button>
+                  <button id="clearAll" class="btn" title="Clear all">Clear</button>
+
+                  <div
+                    style="width: 2px; height: 24px; background: rgba(0, 0, 0, 0.1); margin: 0 4px"
+                  ></div>
+
+                  <button
+                    id="saveLessonBtn"
+                    class="btn primary"
+                    title="Save lesson to file"
+                    disabled
+                  >
+                    Save Lesson
+                  </button>
+                  <label
+                    id="loadLessonLabel"
+                    for="loadLessonInput"
+                    tabindex="0"
+                    role="button"
+                    class="btn"
+                    aria-label="Load Lesson from JSON file"
+                    title="Load lesson from file"
+                    style="
+                      cursor: pointer;
+                      border: 1px solid rgba(0, 0, 0, 0.2);
+                      background: #f7fafc;
+                      color: #1a202c;
+                      display: inline-flex;
+                      align-items: center;
+                      padding: 10px 12px;
+                      border-radius: 10px;
+                      font-weight: 600;
+                      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+                    "
+                  >
+                    Load Lesson
+                    <input
+                      id="loadLessonInput"
+                      type="file"
+                      accept=".json"
+                      style="display: none"
+                      aria-label="Load lesson from file"
+                    />
+                  </label>
+                </div>
+              </div>
+
+              <div class="action-row">
+                <div class="pill" id="pairCount">Pairs 0</div>
+                <button
+                  id="startCasino"
+                  class="btn"
+                  style="
+                    color: var(--accent);
+                    border-color: rgba(0, 102, 204, 0.3);
+                    border-width: 2px;
+                    border-style: solid;
+                  "
+                  disabled
+                >
+                  Casino Shuffle
+                </button>
+                <button
+                  id="startMatching"
+                  class="btn"
+                  style="
+                    color: #8beeff;
+                    border: 2px solid rgba(82, 229, 255, 0.38);
+                    background: linear-gradient(
+                      135deg,
+                      rgba(82, 229, 255, 0.12),
+                      rgba(169, 120, 255, 0.12)
+                    );
+                  "
+                  disabled
+                >
+                  Synapse Match
+                </button>
+                <button id="startGame" class="btn primary" disabled>Play Memory</button>
+                <button
+                  id="startScramble"
+                  class="btn"
+                  style="
+                    background: #ffffff;
+                    color: #1a202c;
+                    border: 2px solid rgba(255, 209, 102, 0.7);
+                  "
+                >
+                  Scramble Cards
+                </button>
+              </div>
+            </div>
+
+            <h3 id="setup-heading" style="margin-top: 14px; color: #1a202c">
+              Uploaded Pictures and Vocabulary
+            </h3>
+            <div id="pairsContainer" class="pairs" aria-live="polite" aria-atomic="true"></div>
+            <p class="muted" style="margin-top: 10px" id="hint">
+              Tip: Type the vocabulary for each image. Press Enter to move to the next input.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fullscreen Memory Board -->
+      <div id="memoryBoard" class="memory-board-overlay">
+        <div class="memory-controls-bar">
+          <div style="display: flex; gap: 12px">
+            <button
+              id="exitMemory"
+              class="btn"
+              style="background: #e2e8f0; color: #1a202c; border: 2px solid rgba(0, 0, 0, 0.1)"
+            >
+              Exit Memory
+            </button>
+            <button
+              id="resetMemory"
+              class="btn"
+              style="border: 2px solid rgba(0, 0, 0, 0.2); background: #f7fafc"
+            >
+              Reset Game
+            </button>
+            <button
+              id="revealAll"
+              class="btn"
+              style="border: 2px solid rgba(0, 0, 0, 0.2); background: #f7fafc"
+            >
+              Peek Cards
+            </button>
+          </div>
+          <div class="memory-stats">
+            <div>Moves <span id="matchMoves">0</span></div>
+            <div>Matches <span id="matchCount">0</span> / <span id="totalPairs">0</span></div>
+          </div>
+        </div>
+        <div class="memory-grid-container">
+          <div id="gameGrid" class="memory-grid" role="region" aria-label="Memory cards"></div>
+        </div>
+      </div>
+
+      <!-- Casino Mode Board -->
+      <div id="casinoBoard" class="casino-board">
+        <div class="casino-controls">
+          <button
+            id="exitCasino"
+            class="btn"
+            style="background: #e2e8f0; color: #1a202c; border: 2px solid rgba(0, 0, 0, 0.1)"
+          >
+            Exit Casino
+          </button>
+          <button id="autoWash" class="btn primary">Auto-Wash</button>
+          <button
+            id="reviewCards"
+            class="btn"
+            style="background: #ffffff; color: #1a202c; border: 2px solid rgba(0, 102, 204, 0.25)"
+          >
+            Review Cards
+          </button>
+        </div>
+        <div
+          id="casinoReviewOverlay"
+          class="casino-review-overlay hidden"
+          role="dialog"
+          aria-modal="true"
+          aria-hidden="true"
+          aria-label="Review all casino flashcards"
+        >
+          <div class="casino-review-panel">
+            <div class="casino-review-header">
+              <div>
+                <h2>Review Today’s Cards</h2>
+                <p>Swipe, drag, or scroll sideways to refresh the lesson pictures and words.</p>
+              </div>
+              <button
+                id="closeReviewCards"
+                class="casino-review-close"
+                aria-label="Close review cards"
+              >
+                &times;
+              </button>
+            </div>
+            <div
+              id="casinoReviewBelt"
+              class="casino-review-belt"
+              tabindex="0"
+              aria-label="Horizontal list of lesson flashcards"
+            >
+              <div id="casinoReviewTrack" class="casino-review-track"></div>
+            </div>
+            <div class="casino-review-footer">
+              <span>← swipe / drag / scroll to see more cards →</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Synapse Match Board -->
+      <div id="matchingBoard" aria-label="Synapse Match vocabulary matching game">
+        <div class="syn-controls activity-controls-bar">
+          <div class="activity-controls-left">
+            <button id="exitMatching" class="activity-bar-button">Exit Match</button>
+            <button id="restartMatching" class="activity-bar-button">Restart Round</button>
+            <button id="shuffleMatching" class="activity-bar-button">Shuffle Layout</button>
+            <button id="hintMatching" class="activity-bar-button">Hint</button>
+          </div>
+          <div class="activity-controls-spacer"></div>
+          <div class="syn-hud">
+            <span id="matchingRound" class="syn-hud-chip">Round 1 / 1</span>
+            <span id="matchingProgress" class="syn-hud-chip">Matches 0 / 0</span>
+            <span id="matchingAttempts" class="syn-hud-chip">Attempts 0</span>
+            <span id="matchingCombo" class="syn-hud-chip syn-combo">Combo ×1</span>
+          </div>
+        </div>
+        <div
+          id="matchingToast"
+          class="syn-toast"
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+        ></div>
+        <svg id="matchingPermanentSvg" class="syn-svg syn-permanent-svg" aria-hidden="true">
+          <defs>
+            <filter id="synPermanentGlow" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="3" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+            <linearGradient id="synPermanentGradient">
+              <stop stop-color="#5df2b5" />
+              <stop offset=".5" stop-color="#52e5ff" />
+              <stop offset="1" stop-color="#a978ff" />
+            </linearGradient>
+          </defs>
+          <g id="matchingCompletedPaths"></g>
+        </svg>
+        <svg id="matchingTransientSvg" class="syn-svg syn-transient-svg" aria-hidden="true">
+          <defs>
+            <filter id="synTransientGlow" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="3" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+            <linearGradient id="synTransientGradient">
+              <stop stop-color="#52e5ff" />
+              <stop offset="1" stop-color="#a978ff" />
+            </linearGradient>
+          </defs>
+          <path id="matchingHintPath" class="syn-path syn-preview-path" hidden></path>
+          <path id="matchingDragPath" class="syn-path syn-live-path" hidden></path>
+        </svg>
+        <main id="matchingArena" class="syn-arena">
+          <section class="syn-zone syn-zone--words">
+            <div class="syn-zone-label"><span>Language Nodes</span><span>Vocabulary</span></div>
+            <div id="matchingWordField" class="syn-node-list"></div>
+          </section>
+          <section class="syn-zone syn-zone--pics">
+            <div class="syn-zone-label"><span>Visual Nodes</span><span>Pictures</span></div>
+            <div id="matchingPictureField" class="syn-node-list"></div>
+          </section>
+        </main>
+        <div
+          id="matchingCompleteOverlay"
+          class="syn-overlay hidden"
+          aria-hidden="true"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Completion status"
+        >
+          <div class="syn-complete-card">
+            <div class="syn-complete-icon">⚡</div>
+            <h2 id="matchingCompleteTitle">Network Connected</h2>
+            <p id="matchingCompleteText"></p>
+            <div id="matchingSummary" class="syn-summary"></div>
+            <div class="syn-complete-actions">
+              <button id="matchingContinue" class="activity-bar-button">Next Round</button
+              ><button id="matchingReview" class="activity-bar-button">Review Missed</button
+              ><button id="matchingPlayAgain" class="activity-bar-button">Play Again</button
+              ><button id="matchingExitComplete" class="activity-bar-button">Exit</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Confetti canvas -->
+      <canvas
+        id="confetti"
+        style="
+          position: fixed;
+          left: 0;
+          top: 0;
+          width: 100%;
+          height: 100%;
+          pointer-events: none;
+          z-index: 9999;
+          display: none;
+        "
+      ></canvas>
+    </div>
+
+    <!-- Scramble Game App -->
+    <div id="scrambleApp" style="display: none">
+      <!-- Discreet Teacher Panel Trigger -->
+      <div class="scramble-controls-bar activity-controls-bar">
+        <div id="scrambleBarLeft" class="activity-controls-left"></div>
+        <div class="activity-controls-spacer" aria-hidden="true"></div>
+      </div>
+      <button id="teacherBtn" class="teacher-trigger" aria-label="Teacher Control Panel">⚙️</button>
+      <button id="exitScramble" class="scramble-exit-btn" aria-label="Exit Scramble Cards">
+        Exit Scramble
+      </button>
+
+      <div id="card" class="card theme-0">
+        <div class="panel" role="region" aria-label="ESL Scramble Card">
+          <div class="top-row">
+            <div class="progress" aria-hidden="true">
+              <span class="dot"></span>
+              <strong id="countLabel">1 / 13</strong>
+            </div>
+            <div class="nav" aria-hidden="true">
+              <span class="emoji">🎈</span>
+              <span class="emoji">🧸</span>
+            </div>
+          </div>
+
+          <div class="scramble-area">
+            <div id="scrambledText" class="scrambled" aria-live="polite"></div>
+            <div id="answerText" class="answer" aria-hidden="true"></div>
+
+            <div class="controls" role="group" aria-label="Card controls">
+              <button class="btn" id="showBtn" aria-pressed="false">Show Answer</button>
+              <button class="btn secondary" id="nextBtn">Next</button>
+              <button class="btn ghost" id="prevBtn">Prev</button>
+            </div>
+          </div>
+
+          <div class="footer">
+            <div class="hint" id="difficultyHint">Slightly scrambled so kids can still read</div>
+            <div style="display: flex; gap: 10px; align-items: center">
+              <button id="shuffleBtn" class="btn ghost" title="Reshuffle current scramble">
+                Reshuffle
+              </button>
+              <button id="autoBtn" class="btn secondary" title="Auto play cards">Auto Play</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Teacher Control Panel Modal -->
+      <div
+        id="teacherModal"
+        class="modal-overlay hidden"
+        aria-hidden="true"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Teacher Dashboard"
+      >
+        <div class="modal-content glass-panel">
+          <div class="modal-header">
+            <h2>⚙️ Teacher Controls</h2>
+            <button id="closeTeacherBtn" class="close-btn" aria-label="Close">&times;</button>
+          </div>
+
+          <div class="modal-body">
+            <!-- Difficulty -->
+            <div class="control-group">
+              <label class="group-title">Scramble Difficulty</label>
+              <div class="difficulty-options">
+                <label class="diff-label">
+                  <input type="radio" name="difficulty" value="easy" checked />
+                  Easy
+                </label>
+                <label class="diff-label">
+                  <input type="radio" name="difficulty" value="medium" />
+                  Medium
+                </label>
+                <label class="diff-label">
+                  <input type="radio" name="difficulty" value="hard" />
+                  Hard
+                </label>
+              </div>
+            </div>
+
+            <!-- Word Dictionary -->
+            <div class="control-group">
+              <label class="group-title">Dictionary (<span id="wordCount">0</span> words)</label>
+              <div class="add-word-row">
+                <input type="text" id="newWordInput" placeholder="Add a new word or phrase..." />
+                <button id="addWordBtn" class="btn">Add</button>
+              </div>
+              <div class="word-list" id="wordList">
+                <!-- Word items injected here -->
+              </div>
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <button
+              id="resetDefaultsBtn"
+              class="btn ghost"
+              style="padding: 10px 14px; font-size: 0.9rem"
+            >
+              Reset Defaults
+            </button>
+            <button id="saveTeacherBtn" class="btn" style="padding: 10px 20px; font-size: 0.95rem">
+              Save & Apply
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="toast" class="toast">Saved Successfully!</div>
+    </div>
+
+    <!-- Teams / Starboard App -->
+    <div id="teamsApp" style="display: none">
+      <div class="teams-shell" role="application" aria-label="Classroom team starboard">
+        <header class="teams-header">
+          <div class="teams-title">
+            <h1>Teams Starboard</h1>
+            <p>Create teams, assign colors, and award stars across every activity.</p>
+            <span id="teamsVersionChip" class="version-chip">v3.0.3</span>
+          </div>
+          <div class="teams-header-actions">
+            <button id="teamsResetBtn" class="score-btn ghost">Reset</button
+            ><button id="teamsExportBtn" class="score-btn">Export</button>
+          </div>
+        </header>
+        <section id="rewardBank" class="reward-bank" aria-live="polite"></section>
+        <section class="score-panel teams-management-panel">
+          <h2>Team Management</h2>
+          <div class="score-add-row">
+            <input
+              id="scoreTeamName"
+              type="text"
+              placeholder="Team name, e.g. Blue Rockets"
+            /><input id="scoreTeamColor" type="color" value="#ffd166" /><button
+              id="scoreAddTeam"
+              class="score-btn primary"
+            >
+              Add Team
+            </button>
+          </div>
+          <div id="scoreTeamsList" class="score-team-list" role="list" aria-live="polite"></div>
+        </section>
+        <section class="score-panel teams-live-board-panel">
+          <div class="live-board-header">
+            <h2>Live Board</h2>
+            <button
+              id="teamsFocusModeBtn"
+              class="score-btn focus-toggle-btn"
+              type="button"
+              aria-pressed="false"
+              title="Expand team cards to fill the screen"
+            >
+              ⛶ Focus Board
+            </button>
+          </div>
+          <div id="scoreBoard" class="score-board" aria-live="polite"></div>
+        </section>
+      </div>
+    </div>
+    <div id="miniScoreboard" class="hidden" aria-label="Mini team scoreboard" aria-hidden="true">
+      <div class="mini-score-shell">
+        <button id="miniScoreToggle" class="mini-score-toggle" type="button" aria-expanded="false">
+          <span>⭐ Teams</span><span id="miniScoreSummary">0 teams</span>
+        </button>
+        <div id="miniScoreBody" class="mini-score-body"></div>
+      </div>
+    </div>
+    <canvas id="scoreFxCanvas"></canvas>
+    <div
+      id="aboutModal"
+      class="hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-hidden="true"
+      aria-label="About this application"
+    >
+      <div class="about-panel">
+        <div class="about-header">
+          <div>
+            <h2>Classroom Vocabulary Game Suite</h2>
+            <p class="about-subtitle">
+              Interactive vocabulary, flashcard, scramble, memory, casino, Synapse Match, and
+              team-scoring tools for classroom use.
+            </p>
+          </div>
+          <button id="aboutCloseBtn" class="about-close" type="button" aria-label="Close About">
+            &times;
+          </button>
+        </div>
+        <div class="about-body">
+          <section class="about-section">
+            <h3>Version</h3>
+            <p>
+              <strong>Current version:</strong> <span id="aboutVersionValue">3.0.3</span
+              ><br /><strong>Version date:</strong>
+              <span id="aboutVersionDateValue">2026-12-21</span>
+            </p>
+          </section>
+          <section class="about-section">
+            <h3>What this app does</h3>
+            <p>
+              This application helps teachers run engaging vocabulary practice using image uploads,
+              word labels, memory matching, casino-style flashcards, scramble cards, and classroom
+              team scoring.
+            </p>
+          </section>
+          <section class="about-section">
+            <h3>Main activities</h3>
+            <ul>
+              <li>
+                <strong>Vocabulary Memory:</strong> upload pictures, label them, and match each
+                picture to its vocabulary card.
+              </li>
+              <li>
+                <strong>Casino Shuffle:</strong> draggable, flippable flashcards for suspenseful
+                classroom review.
+              </li>
+              <li>
+                <strong>Synapse Match:</strong> connect vocabulary nodes to picture nodes through a
+                futuristic interactive network.
+              </li>
+              <li>
+                <strong>Scramble Cards:</strong> spelling practice using synced lesson vocabulary
+                plus Scramble-only extra words.
+              </li>
+              <li>
+                <strong>Teams Starboard:</strong> create colored teams, award stars, and visualize
+                classroom dollar rewards.
+              </li>
+            </ul>
+          </section>
+          <section class="about-section">
+            <h3>Reward conversion</h3>
+            <p>
+              The current first-place team or tied first-place teams earn classroom dollars at a
+              rate of <strong>$1 for every 3 stars</strong>, using complete groups of three stars.
+              The progress bar shows steady 1/3, 2/3, and full-cycle visual progress toward each
+              3-star sequence.
+            </p>
+          </section>
+          <section class="about-section">
+            <h3>Contact and feature requests</h3>
+            <p>
+              For custom classroom features, implementation support, or new game ideas, please
+              contact Abdelaziz Amejjoud.
+            </p>
+          </section>
+          <section class="about-section">
+            <h3>Copyright</h3>
+            <div class="copyright-line">© 2026 Abdelaziz Amejjoud. All rights reserved.</div>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <script type="module">
+      import { VERSION } from './config/version.js';
+      import { LIMITS } from './config/limits.js';
+      import { activateFocusTrap } from './utilities/focus-management.js';
+      import { STORAGE_KEYS } from './config/storage-keys.js';
+      import { DEFAULTS } from './config/defaults.js';
+      import { escapeHtml } from './utilities/escaping.js';
+      import { shuffle } from './utilities/shuffle.js';
+      import { uid } from './utilities/ids.js';
+      import { StorageService } from './services/storage.js';
+      import { LessonFileService } from './services/lesson-file.js';
+      import { ImageService } from './services/image-service.js';
+      import { createCleanupRegistry } from './utilities/lifecycle.js';
+      import { createMemoryActivity } from './activities/memory.js';
+      import { createSynapseActivity } from './activities/synapse.js';
+      import { createCasinoActivity } from './activities/casino.js';
+      import { createScrambleActivity } from './activities/scramble.js';
+      import { createTeamsActivity } from './activities/teams.js';
+      import { lessonState } from './state/lesson-state.js';
+      import { initSwitcherZoomLock } from './utilities/switcher-zoom-lock.js';
+
+      // --- App Switcher Logic ---
+      const APP_VERSION = VERSION.MIGRATION_VERSION;
+      const APP_VERSION_DATE = VERSION.RELEASE_DATE;
+      window._vocabSuiteVersion = { version: APP_VERSION, date: APP_VERSION_DATE };
+      document.body.dataset.appVersion = APP_VERSION;
+      const aboutVersionValueEl = document.getElementById('aboutVersionValue');
+      if (aboutVersionValueEl) aboutVersionValueEl.textContent = APP_VERSION;
+      const aboutVersionDateValueEl = document.getElementById('aboutVersionDateValue');
+      if (aboutVersionDateValueEl) aboutVersionDateValueEl.textContent = APP_VERSION_DATE;
+      const teamsVersionChipEl = document.getElementById('teamsVersionChip');
+      if (teamsVersionChipEl) teamsVersionChipEl.textContent = VERSION.HUMAN_LABEL;
+      initSwitcherZoomLock(document.getElementById('appSwitcher'));
+      const appIds = ['memoryApp', 'teamsApp'];
+      function setMiniScoreboardVisibility(show, fallbackFocusEl = null) {
+        const mini = document.getElementById('miniScoreboard');
+        if (!mini) return;
+        if (!show) {
+          if (mini.contains(document.activeElement)) {
+            if (fallbackFocusEl && typeof fallbackFocusEl.focus === 'function') {
+              fallbackFocusEl.focus();
+            } else {
+              const fallback =
+                document.querySelector('.switcher-btn.active') ||
+                document.getElementById('startGame') ||
+                document.body;
+              if (typeof fallback.focus === 'function') {
+                fallback.focus();
+              } else if (
+                document.activeElement &&
+                typeof document.activeElement.blur === 'function'
+              ) {
+                document.activeElement.blur();
+              }
+            }
+          }
+          mini.classList.add('hidden');
+          mini.setAttribute('aria-hidden', 'true');
+          mini.setAttribute('inert', '');
+          if ('inert' in HTMLElement.prototype) {
+            mini.inert = true;
+          }
+        } else {
+          mini.classList.remove('hidden');
+          mini.removeAttribute('aria-hidden');
+          mini.removeAttribute('inert');
+          if ('inert' in HTMLElement.prototype) {
+            mini.inert = false;
+          }
+        }
+      }
+
+      function syncSwitcherCurrentState(targetAppId) {
+        const currentTarget = targetAppId === 'teamsApp' ? 'teamsApp' : 'memoryApp';
+        document.querySelectorAll('.switcher-btn[data-target]').forEach((btn) => {
+          const isCurrent = btn.getAttribute('data-target') === currentTarget;
+          btn.classList.toggle('active', isCurrent);
+          if (isCurrent) {
+            btn.setAttribute('aria-current', 'page');
+          } else {
+            btn.removeAttribute('aria-current');
+          }
+        });
+        const aboutBtn = document.getElementById('aboutAppBtn');
+        if (aboutBtn) {
+          aboutBtn.removeAttribute('aria-current');
+        }
+      }
+
+      function setActivityBarMode(active, targetGameControl = null) {
+        const switcher = document.getElementById('appSwitcher');
+        const memoryAppSetup = document.querySelector('#memoryApp > .app');
+
+        if (active) {
+          // 1. Verify focus is not inside #appSwitcher
+          if (switcher && switcher.contains(document.activeElement)) {
+            // 2. If it is, move focus to the launched game's initial visible control
+            if (targetGameControl && typeof targetGameControl.focus === 'function') {
+              targetGameControl.focus();
+            } else if (
+              document.activeElement &&
+              typeof document.activeElement.blur === 'function'
+            ) {
+              document.activeElement.blur();
+            }
+          }
+          // 3. Confirm focus moved outside #appSwitcher
+          // 4. Then hide switcher and set aria-hidden
+          document.body.classList.add('activity-bar-mode');
+          if (switcher) {
+            switcher.setAttribute('aria-hidden', 'true');
+            if ('inert' in HTMLElement.prototype) {
+              switcher.inert = true;
+            }
+          }
+          // Background Memory containment:
+          if (memoryAppSetup) {
+            memoryAppSetup.setAttribute('aria-hidden', 'true');
+            if ('inert' in HTMLElement.prototype) {
+              memoryAppSetup.inert = true;
+            }
+          }
+          // Show mini-scoreboard during activity mode
+          setMiniScoreboardVisibility(true);
+        } else {
+          // On game exit:
+          // 1. Restore switcher visibility and accessibility state
+          document.body.classList.remove('activity-bar-mode');
+          if (switcher) {
+            switcher.removeAttribute('aria-hidden');
+            switcher.removeAttribute('inert');
+            if ('inert' in HTMLElement.prototype) {
+              switcher.inert = false;
+            }
+          }
+          // Background Memory containment: restore setup panels
+          if (memoryAppSetup) {
+            memoryAppSetup.removeAttribute('aria-hidden');
+            memoryAppSetup.removeAttribute('inert');
+            if ('inert' in HTMLElement.prototype) {
+              memoryAppSetup.inert = false;
+            }
+          }
+          // Hide mini-scoreboard when exiting activity mode
+          setMiniScoreboardVisibility(false);
+          // 2. Retain Memory as aria-current
+          syncSwitcherCurrentState('memoryApp');
+        }
+      }
+
+      function setActiveApp(targetId) {
+        // Dispatch a generic app-switch event so activities can clean up
+        document.dispatchEvent(new CustomEvent('app-switch', { detail: { targetId } }));
+        document.getElementById('scrambleApp').style.display = 'none';
+        document.getElementById('casinoBoard').style.display = 'none';
+        document.getElementById('memoryBoard').style.display = 'none';
+        const matchingBoard = document.getElementById('matchingBoard');
+        if (matchingBoard) matchingBoard.style.display = 'none';
+        setActivityBarMode(false);
+        appIds.forEach((id) => {
+          const app = document.getElementById(id);
+          if (app)
+            app.style.display = id === targetId ? (id === 'memoryApp' ? 'flex' : 'block') : 'none';
+        });
+        syncSwitcherCurrentState(targetId);
+      }
+
+      function openScrambleActivity() {
+        document.dispatchEvent(
+          new CustomEvent('app-switch', { detail: { targetId: 'scrambleApp' } }),
+        );
+        document.getElementById('memoryApp').style.display = 'none';
+        document.getElementById('teamsApp').style.display = 'none';
+        document.getElementById('scrambleApp').style.display = 'block';
+        syncSwitcherCurrentState('memoryApp');
+        const teacherBtn = document.getElementById('teacherBtn');
+        setActivityBarMode(true, teacherBtn);
+      }
+      document
+        .querySelectorAll('.switcher-btn[data-target]')
+        .forEach((btn) =>
+          btn.addEventListener('click', (e) =>
+            setActiveApp(e.currentTarget.getAttribute('data-target')),
+          ),
+        );
+      setActiveApp('memoryApp');
+
+      // --- Shared Teams / Starboard Logic ---
+      createTeamsActivity({
+        setActiveApp,
+        appVersion: APP_VERSION,
+        appVersionDate: APP_VERSION_DATE,
+      });
+
+      // --- About Modal Logic ---
+      (() => {
+        const aboutBtn = document.getElementById('aboutAppBtn'),
+          aboutModal = document.getElementById('aboutModal'),
+          aboutCloseBtn = document.getElementById('aboutCloseBtn');
+        let aboutTrap = null;
+        let aboutTimeout = null;
+        let isAboutModalOpen = false;
+
+        const cancelAboutTimeout = () => {
+          if (aboutTimeout !== null) {
+            clearTimeout(aboutTimeout);
+            aboutTimeout = null;
+          }
+        };
+
+        const closeAboutModal = ({ restoreFocus = true } = {}) => {
+          cancelAboutTimeout();
+          if (!isAboutModalOpen && aboutModal.classList.contains('hidden')) {
+            return;
+          }
+          isAboutModalOpen = false;
+          aboutModal.classList.add('hidden');
+          aboutModal.setAttribute('aria-hidden', 'true');
+          if (aboutBtn) {
+            aboutBtn.setAttribute('aria-expanded', 'false');
+          }
+          if (aboutTrap) {
+            aboutTrap.deactivate();
+            aboutTrap = null;
+          } else if (restoreFocus && aboutBtn && typeof aboutBtn.focus === 'function') {
+            aboutBtn.focus();
+          }
+        };
+
+        const openAboutModal = () => {
+          cancelAboutTimeout();
+          isAboutModalOpen = true;
+          aboutModal.classList.remove('hidden');
+          aboutModal.setAttribute('aria-hidden', 'false');
+          if (aboutBtn) {
+            aboutBtn.setAttribute('aria-expanded', 'true');
+          }
+          if (aboutTrap) {
+            aboutTrap.deactivate({ restoreFocus: false });
+            aboutTrap = null;
+          }
+          aboutTrap = activateFocusTrap(aboutModal, {
+            returnFocus: aboutBtn,
+            onEscape: () => closeAboutModal({ restoreFocus: true }),
+          });
+        };
+
+        aboutBtn.addEventListener('click', openAboutModal);
+
+        aboutCloseBtn.addEventListener('click', () => closeAboutModal({ restoreFocus: true }));
+
+        aboutModal.addEventListener('click', (e) => {
+          if (e.target === aboutModal) closeAboutModal({ restoreFocus: true });
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && !aboutModal.classList.contains('hidden')) {
+            closeAboutModal({ restoreFocus: true });
+          }
+        });
+
+        document.addEventListener('app-switch', () => {
+          if (isAboutModalOpen) {
+            closeAboutModal({ restoreFocus: false });
+          }
+        });
+      })();
+
+      // --- Memory Game Logic ---
+
+      /* Futuristic Vocabulary Memory - polished UI + animations
+   - Single-file app
+   - Accessibility: keyboard, ARIA
+   - Performance: CSS-driven animations, minimal DOM updates
+*/
+
+      (() => {
+        const fileInput = document.getElementById('fileInput');
+        const pairsContainer = document.getElementById('pairsContainer');
+        const startBtn = document.getElementById('startGame');
+        const clearAllBtn = document.getElementById('clearAll');
+        const shufflePairsBtn = document.getElementById('shufflePairs');
+        const hintEl = document.getElementById('hint');
+        const pairCountEl = document.getElementById('pairCount');
+
+        // Memory Elements
+        const memoryBoard = document.getElementById('memoryBoard');
+        const totalPairsEl = document.getElementById('totalPairs');
+        const confettiCanvas = document.getElementById('confetti');
+
+        // Casino & Synapse Launch Elements
+        const startCasinoBtn = document.getElementById('startCasino');
+        const startMatchingBtn = document.getElementById('startMatching');
+        const matchingBoard = document.getElementById('matchingBoard');
+        const startScrambleBtn = document.getElementById('startScramble');
+
+        lessonState.subscribe(() => {
+          const p = lessonState.getPairs();
+          const w = lessonState.getLessonWords();
+          if (typeof casinoActivity !== 'undefined') casinoActivity.updateVocabulary(p);
+          if (typeof scrambleActivity !== 'undefined' && scrambleActivity.updateVocabulary) {
+            scrambleActivity.updateVocabulary(w);
+          }
+        });
+
+        // render pairs list
+        function renderPairs() {
+          const pairs = lessonState.getPairs();
+          pairsContainer.innerHTML = '';
+          pairs.forEach((p, idx) => {
+            const el = document.createElement('div');
+            el.className = 'pair';
+
+            const img = document.createElement('img');
+            img.className = 'thumb';
+            img.src = p.imgData;
+            img.alt = `uploaded picture ${idx + 1}`;
+
+            const input = document.createElement('input');
+            input.type = 'text';
+            input.setAttribute('aria-label', `Vocabulary for image ${idx + 1}`);
+            input.placeholder = 'Type vocabulary';
+            input.value = p.vocab || '';
+            input.dataset.id = p.id;
+
+            const removeBtn = document.createElement('button');
+            removeBtn.className = 'remove';
+            removeBtn.type = 'button';
+            removeBtn.setAttribute('aria-label', `Remove picture ${idx + 1}`);
+            removeBtn.dataset.id = p.id;
+            removeBtn.textContent = '✕';
+
+            el.appendChild(img);
+            el.appendChild(input);
+            el.appendChild(removeBtn);
+            pairsContainer.appendChild(el);
+          });
+          // wire events
+          pairsContainer.querySelectorAll('input[type="text"]').forEach((inp) => {
+            inp.addEventListener('input', (e) => {
+              const id = e.target.dataset.id;
+              lessonState.updatePairs((pts) => {
+                const p = pts.find((x) => x.id === id);
+                if (p) p.vocab = e.target.value.trim();
+                return pts;
+              });
+              updateStartState();
+            });
+            inp.addEventListener('keydown', (e) => {
+              if (e.key === 'Enter') {
+                e.preventDefault();
+                const inputs = Array.from(pairsContainer.querySelectorAll('input[type="text"]'));
+                const idx = inputs.indexOf(e.target);
+                if (idx >= 0 && idx < inputs.length - 1) inputs[idx + 1].focus();
+              }
+            });
+          });
+          pairsContainer.querySelectorAll('.remove').forEach((btn) => {
+            btn.addEventListener('click', (e) => {
+              const id = e.target.dataset.id;
+              lessonState.updatePairs((pts) => pts.filter((x) => x.id !== id));
+              renderPairs();
+              updateStartState();
+            });
+          });
+          pairCountEl.textContent = `Pairs ${pairs.length}`;
+          totalPairsEl.textContent = pairs.length;
+        }
+
+        function updateStartState() {
+          const pairs = lessonState.getPairs();
+          const readyCount = pairs.filter((p) => p.vocab && p.vocab.length > 0).length;
+          startBtn.disabled = !(pairs.length > 0 && readyCount === pairs.length);
+          startCasinoBtn.disabled = !(pairs.length > 0 && readyCount === pairs.length);
+          startMatchingBtn.disabled = !(pairs.length > 0 && readyCount === pairs.length);
+          startScrambleBtn.disabled = false;
+          if (document.getElementById('saveLessonBtn'))
+            document.getElementById('saveLessonBtn').disabled = pairs.length === 0;
+          hintEl.textContent = pairs.length
+            ? 'Assign vocabulary to each image to enable Start'
+            : 'Upload images and assign words to enable the game.';
+        }
+
+        // Handle incoming image files (from input, paste, or drop)
+        async function handleFiles(fileList, { autoFocusNewInput = false } = {}) {
+          const files = Array.from(fileList || []).filter(
+            (f) => f.type && f.type.startsWith('image/'),
+          );
+          if (!files.length) return;
+          const startIndex = lessonState.getPairs().length;
+          if (ImageService.canAddPairCount(startIndex, LIMITS.MAX_PAIRS) <= 0) {
+            const capMsg = `Maximum ${LIMITS.MAX_PAIRS} pairs allowed. Remove a pair before adding more.`;
+            hintEl.textContent = capMsg;
+            showMainToast(capMsg, 'error');
+            return;
+          }
+          let addedCount = 0;
+          let firstAddedId = null;
+          let failedCount = 0;
+          let cappedCount = 0;
+          let oversizedCount = 0;
+          let resizedCount = 0;
+          for (const f of files) {
+            if (lessonState.getPairs().length >= LIMITS.MAX_PAIRS) {
+              cappedCount++;
+              continue;
+            }
+            try {
+              const result = await ImageService.normalizeImageFile(f);
+              if (result.ok) {
+                const pairId = uid();
+                if (!firstAddedId) firstAddedId = pairId;
+                lessonState.updatePairs((pts) => {
+                  pts.push({ id: pairId, imgData: result.dataUrl, vocab: '' });
+                  return pts;
+                });
+                addedCount++;
+                if (result.resized) resizedCount++;
+              } else if (result.reason === 'exceeds-max-bytes') {
+                oversizedCount++;
+              } else {
+                failedCount++;
+              }
+            } catch (e) {
+              failedCount++;
+              console.warn(
+                'Skipped unreadable image file:',
+                f && f.name ? f.name : '(unnamed file)',
+                e,
+              );
+            }
+          }
+          renderPairs();
+          updateStartState();
+          if (autoFocusNewInput && firstAddedId) {
+            const newInput = pairsContainer.querySelector(
+              `input[type="text"][data-id="${firstAddedId}"]`,
+            );
+            if (newInput) {
+              if (typeof newInput.scrollIntoView === 'function') {
+                newInput.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+              }
+              newInput.focus();
+            }
+          }
+          if (cappedCount > 0 || oversizedCount > 0) {
+            const parts = [];
+            if (addedCount > 0) {
+              parts.push(`${addedCount} image${addedCount === 1 ? '' : 's'} added`);
+            }
+            if (cappedCount > 0) {
+              parts.push(`${cappedCount} skipped (max ${LIMITS.MAX_PAIRS} pairs)`);
+            }
+            if (oversizedCount > 0) {
+              parts.push(`${oversizedCount} skipped (> 1 MB after resize)`);
+            }
+            if (failedCount > 0) {
+              parts.push(`${failedCount} unreadable`);
+            }
+            const msg = parts.join('. ') + '.';
+            hintEl.textContent = msg;
+            showMainToast(msg, 'error');
+          } else if (failedCount > 0) {
+            hintEl.textContent =
+              addedCount > 0
+                ? `${addedCount} image${addedCount === 1 ? '' : 's'} added. ${failedCount} file${failedCount === 1 ? '' : 's'} could not be read and were skipped.`
+                : `${failedCount} file${failedCount === 1 ? '' : 's'} could not be read. Please try different image files.`;
+          } else if (resizedCount > 0) {
+            const msg = `${resizedCount} oversized image${resizedCount === 1 ? ' was' : 's were'} scaled to fit within ${LIMITS.MAX_IMAGE_DIMENSION}px / 1 MB.`;
+            hintEl.textContent = msg;
+            showMainToast(msg, 'success');
+          }
+          // subtle entrance animation for newly added items
+          const children = Array.from(pairsContainer.children);
+          for (let i = startIndex; i < children.length; i++) {
+            const el = children[i];
+            el.style.opacity = 0;
+            el.style.transform = 'translateY(8px)';
+            requestAnimationFrame(() => {
+              setTimeout(
+                () => {
+                  el.style.transition = 'all .36s cubic-bezier(.2,.9,.2,1)';
+                  el.style.opacity = 1;
+                  el.style.transform = 'translateY(0)';
+                },
+                (i - startIndex) * 40,
+              );
+            });
+          }
+        }
+
+        // Global Toast
+        let mainToastTimer = null;
+        function showMainToast(msg, type = 'success') {
+          const toast = document.getElementById('mainToast');
+          if (!toast) return;
+          if (mainToastTimer) {
+            clearTimeout(mainToastTimer);
+            mainToastTimer = null;
+          }
+          toast.textContent = msg;
+          toast.className = 'main-toast show ' + type;
+          mainToastTimer = setTimeout(() => {
+            toast.classList.remove('show');
+            mainToastTimer = null;
+          }, 3500);
+        }
+
+        // Save Lesson Logic
+        const saveLessonBtn = document.getElementById('saveLessonBtn');
+        if (saveLessonBtn) {
+          saveLessonBtn.addEventListener('click', () => {
+            try {
+              const pairs = lessonState.getPairs();
+              if (pairs.length === 0) throw new Error('No vocabulary pairs to save.');
+              const exportData = LessonFileService.buildLessonExportPayload({
+                pairs,
+                version: APP_VERSION,
+                scrambleExtraWords: StorageService.readJson(STORAGE_KEYS.SCRAMBLE_EXTRA_WORDS, []),
+                scrambleDifficulty: StorageService.readString(
+                  STORAGE_KEYS.SCRAMBLE_DIFFICULTY,
+                  DEFAULTS.SCRAMBLE_DIFFICULTY,
+                ),
+              });
+              const blob = LessonFileService.createJsonBlob(exportData);
+              const url = LessonFileService.createObjectUrl(blob);
+              const a = document.createElement('a');
+              a.href = url;
+              const dateStr = new Date().toISOString().split('T')[0];
+              a.download = `Vocab_Lesson_${dateStr}.json`;
+              document.body.appendChild(a);
+              a.click();
+              a.remove();
+              LessonFileService.revokeObjectUrl(url);
+              showMainToast('Lesson saved successfully! Check your downloads.', 'success');
+            } catch (e) {
+              console.error('Save failed:', e);
+              showMainToast('Failed to save lesson: ' + e.message, 'error');
+            }
+          });
+        }
+
+        // Load Lesson Logic
+        const loadLessonInput = document.getElementById('loadLessonInput');
+        const loadLessonLabel = document.getElementById('loadLessonLabel');
+        if (loadLessonLabel && loadLessonInput) {
+          loadLessonLabel.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              if (!e.repeat) {
+                loadLessonInput.click();
+              }
+            }
+          });
+        }
+        if (loadLessonInput) {
+          loadLessonInput.addEventListener('change', async (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            try {
+              const text = await LessonFileService.readAsText(file);
+              const rawData = LessonFileService.parseJson(text);
+              const stagedLesson = LessonFileService.validateAndMigrateLesson(rawData);
+
+              const originalCount = stagedLesson.pairs.length;
+              let wasCapped = false;
+              if (originalCount > LIMITS.MAX_PAIRS) {
+                stagedLesson.pairs = stagedLesson.pairs.slice(0, LIMITS.MAX_PAIRS);
+                wasCapped = true;
+              }
+
+              let oversizedSkipped = 0;
+              const boundedPairs = [];
+              for (const pair of stagedLesson.pairs) {
+                if (
+                  ImageService.getEncodedByteLength(pair.imgData) > LIMITS.MAX_ENCODED_IMAGE_BYTES
+                ) {
+                  const normalized = await ImageService.normalizeDataUrl(pair.imgData);
+                  if (!normalized.ok) {
+                    oversizedSkipped++;
+                    continue;
+                  }
+                  boundedPairs.push({ ...pair, imgData: normalized.dataUrl });
+                } else {
+                  boundedPairs.push(pair);
+                }
+              }
+              if (boundedPairs.length === 0) {
+                throw new Error('All lesson images exceed the 1 MB encoded size limit.');
+              }
+              stagedLesson.pairs = boundedPairs;
+
+              LessonFileService.commitLessonImport({
+                stagedLesson,
+                lessonState,
+                storageService: StorageService,
+                storageKeys: STORAGE_KEYS,
+                renderPairs,
+                updateStartState,
+                resetGame,
+              });
+
+              if (wasCapped || oversizedSkipped > 0) {
+                const notices = [];
+                if (wasCapped) {
+                  notices.push(
+                    `Lesson capped at ${LIMITS.MAX_PAIRS} pairs (${stagedLesson.pairs.length} of ${originalCount} loaded)`,
+                  );
+                }
+                if (oversizedSkipped > 0) {
+                  notices.push(`${oversizedSkipped} oversized image(s) skipped (> 1 MB)`);
+                }
+                showMainToast(notices.join('; ') + '.', 'error');
+              } else {
+                showMainToast(
+                  `Lesson loaded successfully! (${stagedLesson.pairs.length} items)`,
+                  'success',
+                );
+              }
+            } catch (err) {
+              try {
+                renderPairs();
+                updateStartState();
+              } catch {
+                // ignore secondary UI restore errors
+              }
+              console.error('Load failed:', err);
+              showMainToast('Error loading lesson: ' + err.message, 'error');
+            } finally {
+              loadLessonInput.value = '';
+              if (loadLessonLabel && typeof loadLessonLabel.focus === 'function') {
+                loadLessonLabel.focus();
+              }
+            }
+          });
+        }
+
+        // file input
+        fileInput.addEventListener('change', (e) => {
+          handleFiles(e.target.files);
+          fileInput.value = '';
+        });
+
+        // Global paste event listener for Snipping Tool & clipboard
+        document.addEventListener('paste', (e) => {
+          if (document.getElementById('memoryApp').style.display === 'none') return;
+          if (document.body.classList.contains('activity-bar-mode')) return;
+          const aboutModal = document.getElementById('aboutModal');
+          if (aboutModal && !aboutModal.classList.contains('hidden')) return;
+          if (e.clipboardData && e.clipboardData.files && e.clipboardData.files.length > 0) {
+            const hasImage = Array.from(e.clipboardData.files).some((f) =>
+              f.type.startsWith('image/'),
+            );
+            if (hasImage) {
+              e.preventDefault(); // Prevent default if pasting an image
+              handleFiles(e.clipboardData.files, { autoFocusNewInput: true });
+            }
+          }
+        });
+
+        // Global drag & drop event listeners
+        const leftPanel = document.querySelector('.top .panel');
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach((eventName) => {
+          document.body.addEventListener(
+            eventName,
+            (e) => {
+              e.preventDefault();
+              e.stopPropagation();
+            },
+            false,
+          );
+        });
+
+        document.body.addEventListener('dragenter', (e) => {
+          if (document.getElementById('memoryApp').style.display === 'none') return;
+          if (e.dataTransfer.types.includes('Files')) leftPanel.classList.add('drag-over');
+        });
+
+        document.body.addEventListener('dragover', (e) => {
+          if (document.getElementById('memoryApp').style.display === 'none') return;
+          if (e.dataTransfer.types.includes('Files')) leftPanel.classList.add('drag-over');
+        });
+
+        document.body.addEventListener('dragleave', (e) => {
+          if (document.getElementById('memoryApp').style.display === 'none') return;
+          // Only remove if we are leaving the actual document body (or dragging to an external window)
+          if (
+            e.target === document.body ||
+            e.relatedTarget === null ||
+            e.relatedTarget === document.documentElement
+          ) {
+            leftPanel.classList.remove('drag-over');
+          }
+        });
+
+        document.body.addEventListener('drop', (e) => {
+          if (document.getElementById('memoryApp').style.display === 'none') return;
+          leftPanel.classList.remove('drag-over');
+          if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+            handleFiles(e.dataTransfer.files);
+          }
+        });
+
+        clearAllBtn.addEventListener('click', () => {
+          if (!confirm('Clear all uploaded pictures and vocabulary?')) return;
+          lessonState.replacePairs([]);
+          renderPairs();
+          updateStartState();
+          resetGame();
+        });
+
+        shufflePairsBtn.addEventListener('click', () => {
+          lessonState.updatePairs((pts) => shuffle(pts));
+          renderPairs();
+        });
+
+        startScrambleBtn.addEventListener('click', () => {
+          const lessonWords = lessonState.getLessonWords();
+          if (typeof scrambleActivity !== 'undefined') {
+            scrambleActivity.start(lessonWords);
+          }
+          openScrambleActivity();
+        });
+
+        // --- Play Memory Game Logic ---
+        const memoryCleanupRegistryFactory = () => {
+          const reg = createCleanupRegistry();
+          const origRegisterTimeout = reg.registerTimeout;
+          reg.registerTimeout = (cbOrHandle, delay) => {
+            if (typeof cbOrHandle === 'number') {
+              return reg.registerCleanup(() => clearTimeout(cbOrHandle));
+            }
+            return origRegisterTimeout(cbOrHandle, delay);
+          };
+          return reg;
+        };
+
+        const memoryActivity = createMemoryActivity({
+          root: memoryBoard,
+          onExit: () => {
+            stopCelebrate();
+            setActivityBarMode(false);
+            setActiveApp('memoryApp'); // ensure switcher state
+            startBtn.focus();
+          },
+          celebrate,
+          shuffle,
+          escapeHtml,
+          createCleanupRegistry: memoryCleanupRegistryFactory,
+        });
+
+        startBtn.addEventListener('click', () => {
+          const pairs = lessonState.getPairs();
+          if (pairs.length === 0) return;
+          setActivityBarMode(true);
+          memoryActivity.start(pairs);
+        });
+
+        // --- Synapse Match Logic Integration ---
+        const synapseActivity = createSynapseActivity({
+          root: matchingBoard,
+          getPairs: () => lessonState.getPairs(),
+          setActivityBarMode,
+          onExit: ({ reason = 'explicit' } = {}) => {
+            matchingBoard.style.display = 'none';
+            setActivityBarMode(false);
+            if (reason === 'explicit') {
+              startMatchingBtn.focus();
+            }
+          },
+        });
+
+        startMatchingBtn.addEventListener('click', () =>
+          synapseActivity.start(lessonState.getPairs()),
+        );
+        document
+          .getElementById('exitMatching')
+          .addEventListener('click', () => synapseActivity.exit({ reason: 'explicit' }));
+        document.addEventListener('app-switch', (e) => {
+          if (e.detail.targetId !== 'matchingBoard') {
+            synapseActivity.exit({ reason: 'app-switch' });
+          }
+        });
+
+        // --- Casino Integration ---
+        const casinoActivity = createCasinoActivity({
+          root: document.getElementById('casinoBoard'),
+          onExit: () => {
+            stopCelebrate();
+            setActiveApp('memoryApp');
+            document.getElementById('startCasino').focus();
+          },
+          setActivityBarMode,
+          celebrate,
+        });
+
+        document.getElementById('startCasino').addEventListener('click', () => {
+          if (lessonState.getPairs().length === 0) return;
+          casinoActivity.start();
+        });
+
+        document.getElementById('exitCasino').addEventListener('click', () => {
+          casinoActivity.exit();
+        });
+
+        document.addEventListener('app-switch', (e) => {
+          stopCelebrate();
+          if (e.detail.targetId !== 'casinoApp') {
+            casinoActivity.exit(true);
+          }
+        });
+
+        // celebration confetti (lightweight)
+        let confettiRafHandle = null;
+        let confettiCtx = null;
+
+        function stopCelebrate() {
+          if (confettiRafHandle !== null) {
+            cancelAnimationFrame(confettiRafHandle);
+            confettiRafHandle = null;
+          }
+          if (confettiCtx) {
+            confettiCtx.setTransform(1, 0, 0, 1, 0, 0);
+            confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+          }
+          confettiCanvas.style.display = 'none';
+        }
+
+        function celebrate() {
+          stopCelebrate();
+          try {
+            confettiCanvas.style.display = 'block';
+            const ctx = confettiCanvas.getContext('2d');
+            confettiCtx = ctx;
+            const DPR = window.devicePixelRatio || 1;
+            confettiCanvas.width = window.innerWidth * DPR;
+            confettiCanvas.height = window.innerHeight * DPR;
+            confettiCanvas.style.width = window.innerWidth + 'px';
+            confettiCanvas.style.height = window.innerHeight + 'px';
+            ctx.scale(DPR, DPR);
+
+            const pieces = [];
+            const colors = ['#0066cc', '#004499', '#ffaa00', '#00aa55'];
+            const reducedCelebration =
+              window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const confettiCount = reducedCelebration ? 20 : 80;
+            for (let i = 0; i < confettiCount; i++) {
+              pieces.push({
+                x: Math.random() * window.innerWidth,
+                y: Math.random() * -window.innerHeight,
+                vx: (Math.random() - 0.5) * 3,
+                vy: Math.random() * 4 + 2,
+                size: Math.random() * 8 + 4,
+                color: colors[Math.floor(Math.random() * colors.length)],
+                rot: Math.random() * 360,
+                vr: (Math.random() - 0.5) * 8,
+              });
+            }
+            const duration = reducedCelebration ? 1400 : 3200;
+            function frame() {
+              if (confettiRafHandle === null) return;
+              ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+              pieces.forEach((p) => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.06;
+                p.rot += p.vr;
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate((p.rot * Math.PI) / 180);
+                ctx.fillStyle = p.color;
+                ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+                ctx.restore();
+              });
+              // stop after duration
+              if (performance.now() - startTime < duration) {
+                confettiRafHandle = requestAnimationFrame(frame);
+              } else {
+                stopCelebrate();
+              }
+            }
+            const startTime = performance.now();
+            confettiRafHandle = requestAnimationFrame(frame);
+          } catch {
+            // silent fail if canvas not supported
+            stopCelebrate();
+          }
+        }
+
+        // initial render
+        renderPairs();
+        updateStartState();
+        function resetGame() {
+          stopCelebrate();
+          if (typeof memoryActivity !== 'undefined' && memoryActivity.exit)
+            memoryActivity.exit(true);
+          if (typeof synapseActivity !== 'undefined' && synapseActivity.exit)
+            synapseActivity.exit();
+          if (typeof casinoActivity !== 'undefined' && casinoActivity.exit) casinoActivity.exit();
+        }
+
+        // expose for debugging (optional)
+        window._vocabApp = {
+          get pairs() {
+            return lessonState.getPairs();
+          },
+          renderPairs,
+          resetGame,
+        };
+      })();
+
+      // --- Scramble Game Logic ---
+      const scrambleActivity = createScrambleActivity({
+        root: document.getElementById('scrambleApp'),
+        getLessonWords: () => [], // not used, we push vocabulary via start()
+        onExit: () => {
+          setActiveApp('memoryApp');
+          document.getElementById('startScramble').focus();
+        },
+      });
+    </script>
+  </body>
+</html>

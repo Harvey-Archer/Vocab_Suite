@@ -1,0 +1,439 @@
+/* --- Scramble CSS --- */
+#scrambleApp {
+  height: 100%;
+  margin: 0;
+  font-family: 'Baloo 2', 'Comic Sans MS', system-ui, sans-serif;
+  background: linear-gradient(180deg, var(--scr-bg), #fff3d9);
+  color: var(--scr-text);
+  overflow: hidden; /* Prevent scrolling on main body */
+}
+#scrambleApp .panel {
+  width: min(980px, 92%);
+  height: min(720px, 86vh);
+  border-radius: 28px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.75));
+  border: 6px solid rgba(255, 255, 255, 0.6);
+  position: relative;
+}
+#scrambleApp .top-row {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+#scrambleApp .scramble-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  width: 100%;
+}
+#scrambleApp .scrambled {
+  font-size: clamp(2.4rem, 6vw, 6rem);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #3b3b3b;
+  text-align: center;
+  padding: 18px 28px;
+  border-radius: 18px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.4));
+  border: 4px dashed rgba(0, 0, 0, 0.06);
+  min-width: 60%;
+  word-break: break-word;
+}
+#scrambleApp .controls {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  align-items: center;
+  margin-top: 6px;
+}
+#scrambleApp .btn {
+  background: var(--scr-accent);
+  color: white;
+  border: none;
+  padding: 14px 20px;
+  border-radius: 14px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(255, 111, 97, 0.18);
+  transition:
+    transform 140ms ease,
+    background 140ms ease;
+}
+#scrambleApp .btn:active {
+  transform: translateY(2px);
+}
+#scrambleApp .btn.secondary {
+  background: transparent;
+  color: var(--scr-accent);
+  border: 3px solid rgba(255, 111, 97, 0.12);
+  font-weight: 800;
+  padding: 12px 18px;
+  box-shadow: none;
+}
+#scrambleApp .btn.ghost {
+  background: transparent;
+  color: var(--scr-muted);
+  border: 2px dashed rgba(0, 0, 0, 0.06);
+  padding: 10px 14px;
+  font-weight: 700;
+  box-shadow: none;
+}
+#scrambleApp .btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+#scrambleApp .answer {
+  font-size: 2rem;
+  color: #2e8b57;
+  font-weight: 800;
+  margin-top: 8px;
+  display: none;
+  background: rgba(46, 139, 87, 0.06);
+  padding: 10px 16px;
+  border-radius: 12px;
+}
+#scrambleApp .nav {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+#scrambleApp .emoji {
+  font-size: 1.6rem;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.08));
+}
+#scrambleApp .footer {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+#scrambleApp .hint {
+  color: var(--scr-muted);
+  font-size: 0.98rem;
+}
+#scrambleApp .theme-0 {
+  background: linear-gradient(135deg, var(--scr-card1), #fff1e6);
+}
+#scrambleApp .theme-1 {
+  background: linear-gradient(135deg, var(--scr-card2), #fff0f6);
+}
+#scrambleApp .theme-2 {
+  background: linear-gradient(135deg, var(--scr-card3), #e8f6ff);
+}
+#scrambleApp .teacher-trigger {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: transparent;
+  border: none;
+  font-size: 1.5rem;
+  opacity: 0.15;
+  cursor: pointer;
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+  z-index: 100;
+}
+#scrambleApp .teacher-trigger:hover {
+  opacity: 1;
+  transform: rotate(90deg);
+}
+
+#scrambleApp .modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  opacity: 1;
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s ease;
+}
+#scrambleApp .modal-overlay.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+#scrambleApp .glass-panel {
+  background: var(--scr-teacher-bg);
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.15);
+  width: min(90%, 450px);
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-family: system-ui, sans-serif; /* Clean font for teacher panel */
+}
+
+#scrambleApp .modal-header {
+  padding: 20px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  background: rgba(255, 255, 255, 0.5);
+}
+#scrambleApp .modal-header h2 {
+  margin: 0;
+  font-size: 1.3rem;
+  color: var(--scr-text);
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#scrambleApp .close-btn {
+  background: rgba(0, 0, 0, 0.05);
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  cursor: pointer;
+  color: var(--scr-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+#scrambleApp .close-btn:hover {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+#scrambleApp .modal-body {
+  padding: 20px 24px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+#scrambleApp .control-group {
+  margin-bottom: 24px;
+}
+#scrambleApp .control-group label.group-title {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: var(--scr-text);
+  font-size: 1.05rem;
+}
+#scrambleApp .difficulty-options {
+  display: flex;
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 12px;
+  padding: 4px;
+  gap: 4px;
+}
+#scrambleApp .diff-label {
+  flex: 1;
+  text-align: center;
+  padding: 8px 0;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--scr-muted);
+  transition: all 0.2s ease;
+  position: relative;
+}
+#scrambleApp .diff-label input {
+  display: none;
+}
+#scrambleApp .diff-label:has(input:checked) {
+  background: white;
+  color: var(--scr-accent-dark);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+#scrambleApp .add-word-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+#scrambleApp .add-word-row input {
+  flex: 1;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 2px solid rgba(0, 0, 0, 0.1);
+  font-size: 1rem;
+  outline: none;
+  background: rgba(255, 255, 255, 0.8);
+  transition:
+    border-color 0.2s ease,
+    background 0.2s;
+}
+#scrambleApp .add-word-row input:focus {
+  border-color: var(--scr-accent);
+  background: white;
+}
+#scrambleApp .add-word-row button {
+  padding: 10px 16px;
+  font-size: 0.95rem;
+  border-radius: 12px;
+}
+
+#scrambleApp .word-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 220px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+#scrambleApp .word-list::-webkit-scrollbar {
+  width: 6px;
+}
+#scrambleApp .word-list::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.02);
+  border-radius: 4px;
+}
+#scrambleApp .word-list::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 4px;
+}
+
+#scrambleApp .word-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+#scrambleApp .word-item .remove-btn {
+  background: transparent;
+  border: none;
+  color: #ff4d4f;
+  cursor: pointer;
+  font-size: 1.2rem;
+  line-height: 1;
+  padding: 0 4px;
+  opacity: 0.6;
+  transition: opacity 0.2s;
+}
+#scrambleApp .word-item .remove-btn:hover {
+  opacity: 1;
+}
+
+#scrambleApp .modal-footer {
+  padding: 16px 24px;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.5);
+}
+
+#scrambleApp .toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: #333;
+  color: white;
+  padding: 12px 24px;
+  border-radius: 30px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  opacity: 0;
+  transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  z-index: 2000;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+#scrambleApp .toast.show {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
+#scrambleApp {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+#scrambleApp .scramble-controls-bar {
+  z-index: 100;
+}
+#scrambleApp .scramble-exit-btn {
+  position: static;
+}
+#scrambleApp .teacher-trigger {
+  top: calc(var(--activity-bar-height) + 16px);
+}
+#scrambleApp .footer div[style*='display:flex'] {
+  display: none !important;
+}
+@media (max-width: 520px) {
+  #scrambleApp .scrambled {
+    font-size: clamp(1.8rem, 9vw, 3rem);
+    min-width: 80%;
+  }
+  #scrambleApp .panel {
+    padding: 18px;
+    border-radius: 20px;
+  }
+  #scrambleApp .btn {
+    padding: 12px 14px;
+    font-size: 0.98rem;
+    border-radius: 12px;
+  }
+}
+
+#scrambleApp .card {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 32px;
+  transition: background 400ms ease;
+}
+
+#scrambleApp .progress {
+  font-size: 1.05rem;
+  color: var(--scr-muted);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#scrambleApp .progress .dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--scr-card1);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+#scrambleApp .card {
+  height: calc(100vh - var(--activity-bar-height));
+  margin-top: var(--activity-bar-height);
+  padding-top: 20px;
+}

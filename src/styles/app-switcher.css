@@ -1,0 +1,59 @@
+#appSwitcher {
+  position: fixed;
+  top: 15px;
+  left: 50%;
+  transform-origin: top center;
+  transform: translateX(-50%) scale(var(--switcher-inv-scale, 1));
+  z-index: 100000;
+  display: flex;
+  gap: 10px;
+  background: rgba(0, 0, 0, 0.4);
+  padding: 6px 10px;
+  border-radius: 30px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.switcher-btn {
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.8);
+  padding: 8px 18px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  transition: all 0.2s ease;
+  font-family: inherit;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.switcher-btn:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.switcher-btn.active {
+  background: #ffffff;
+  color: #000000;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+@media (max-width: 360px) {
+  #appSwitcher {
+    max-width: calc(100vw - 20px);
+    box-sizing: border-box;
+    flex-wrap: wrap;
+    justify-content: center;
+    top: 8px;
+    padding: 4px 8px;
+  }
+  .switcher-btn {
+    padding: 6px 12px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+}
