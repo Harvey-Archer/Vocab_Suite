@@ -1,0 +1,964 @@
+/* --- Memory CSS --- */
+#memoryApp {
+  min-height: 100vh;
+  margin: 0;
+  min-height: 100%;
+  background:
+    radial-gradient(1200px 600px at 10% 10%, rgba(122, 92, 255, 0.08), transparent 8%),
+    radial-gradient(900px 500px at 90% 90%, rgba(107, 231, 255, 0.06), transparent 10%),
+    linear-gradient(180deg, var(--bg-1), var(--bg-2));
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 36px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+#memoryApp .app {
+  width: 1100px;
+  max-width: calc(100% - 48px);
+  border-radius: 18px;
+  padding: 20px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(8px) saturate(120%);
+  overflow: hidden;
+}
+
+#memoryApp header {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+#memoryApp .logo {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  background: conic-gradient(from 120deg, rgba(123, 92, 255, 0.18), rgba(107, 231, 255, 0.18));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    0 6px 18px rgba(11, 16, 32, 0.6),
+    inset 0 -6px 18px rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+#memoryApp .logo svg {
+  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.6));
+}
+#memoryApp p.lead {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+#memoryApp .top {
+  display: flex;
+  justify-content: center;
+  align-items: start;
+  margin: 0 auto;
+  max-width: 800px; /* Center the setup panel nicely */
+}
+#memoryApp .panel {
+  width: 100%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+  border-radius: 12px;
+  padding: var(--glass-padding);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 6px 18px rgba(2, 6, 23, 0.45);
+  transition:
+    border-color 0.2s,
+    background 0.2s,
+    box-shadow 0.2s;
+}
+#memoryApp .panel.drag-over {
+  border-color: var(--accent);
+  background: linear-gradient(180deg, rgba(107, 231, 255, 0.06), rgba(122, 92, 255, 0.03));
+  box-shadow: 0 0 20px rgba(107, 231, 255, 0.15);
+}
+
+#memoryApp .controls {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+#memoryApp .file-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, rgba(107, 231, 255, 0.06), rgba(122, 92, 255, 0.04));
+  color: var(--accent);
+  border: 1px solid rgba(107, 231, 255, 0.12);
+  cursor: pointer;
+  font-weight: 600;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s;
+}
+#memoryApp .file-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(107, 231, 255, 0.06);
+}
+#memoryApp .file-btn input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+#memoryApp .action-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-left: auto;
+}
+#memoryApp .btn {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.18s;
+}
+#memoryApp .btn.primary {
+  background: var(--neon);
+  color: #021026;
+  background-clip: padding-box;
+  box-shadow:
+    0 6px 20px rgba(122, 92, 255, 0.12),
+    inset 0 -2px 8px rgba(255, 255, 255, 0.02);
+  color: #021026;
+}
+#memoryApp .btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+#memoryApp .pairs {
+  display: grid;
+  gap: 10px;
+  margin-top: 8px;
+}
+#memoryApp .pair {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 10px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.01), rgba(255, 255, 255, 0));
+  border: 1px solid rgba(255, 255, 255, 0.02);
+  transition:
+    transform 0.18s,
+    box-shadow 0.18s;
+}
+#memoryApp .pair:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(2, 6, 23, 0.45);
+}
+#memoryApp .thumb {
+  width: 84px;
+  height: 64px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  box-shadow: 0 6px 18px rgba(2, 6, 23, 0.45);
+}
+#memoryApp .pair input[type='text'] {
+  flex: 1;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.01), rgba(255, 255, 255, 0));
+  color: #eaf6ff;
+  font-weight: 600;
+  outline: none;
+  transition:
+    box-shadow 0.12s,
+    transform 0.12s;
+}
+#memoryApp .pair input[type='text']:focus {
+  box-shadow: 0 6px 18px rgba(107, 231, 255, 0.06);
+  transform: translateY(-2px);
+}
+#memoryApp .remove {
+  background: transparent;
+  border: 0;
+  color: #ff8b8b;
+  font-weight: 700;
+  font-size: 18px;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 8px;
+}
+#memoryApp .remove:hover {
+  transform: scale(1.06);
+}
+#memoryApp .memory-board-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9990;
+  background: #f0f0f5;
+  display: none;
+  overflow: hidden;
+  padding: 0;
+}
+#memoryApp .memory-controls-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 80px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 2px solid rgba(0, 0, 0, 0.1);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+#memoryApp .memory-stats {
+  font-size: 20px;
+  font-weight: 700;
+  color: #1a202c;
+  display: flex;
+  gap: 24px;
+}
+#memoryApp .memory-stats span {
+  color: var(--accent);
+}
+
+#memoryApp .memory-grid-container {
+  position: absolute;
+  top: 80px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow: hidden;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#memoryApp .memory-grid {
+  display: grid;
+  gap: 12px;
+  justify-content: center;
+  align-items: center;
+  max-width: 100%;
+  max-height: 100%;
+  margin: 0 auto;
+  padding: 12px;
+}
+#memoryApp .m-card {
+  aspect-ratio: 3 / 4;
+  width: 100%;
+  min-width: 120px;
+  max-width: 200px;
+  perspective: 1200px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+}
+#memoryApp .m-card:focus,
+#memoryApp .m-card:focus-visible {
+  outline: 3px solid #0056b3;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 2px #ffffff;
+  border-radius: 16px;
+}
+#memoryApp .m-card.flipped .m-card-inner {
+  transform: rotateY(180deg);
+}
+#memoryApp .m-card.matched .m-card-inner {
+  box-shadow: 0 0 30px rgba(0, 102, 204, 0.4);
+  animation: matchPulse 0.9s ease both;
+}
+
+#memoryApp .m-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  -webkit-user-drag: none;
+}
+
+#memoryApp .m-back {
+  background:
+    radial-gradient(circle at center, transparent 30%, rgba(10, 20, 40, 0.1) 100%),
+    repeating-linear-gradient(
+      45deg,
+      rgba(122, 92, 255, 0.05) 0px,
+      rgba(122, 92, 255, 0.05) 2px,
+      transparent 2px,
+      transparent 8px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(107, 231, 255, 0.05) 0px,
+      rgba(107, 231, 255, 0.05) 2px,
+      transparent 2px,
+      transparent 8px
+    ),
+    linear-gradient(135deg, #f8f9fa, #e2e8f0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.08);
+  border: 8px solid #ffffff;
+  box-sizing: border-box;
+}
+#memoryApp .m-back::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(122, 92, 255, 0.3);
+  border-radius: 6px;
+  pointer-events: none;
+}
+#memoryApp .m-back::after {
+  content: attr(data-seq);
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  font-family: 'Georgia', 'Times New Roman', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #4a5568;
+}
+
+#memoryApp .m-front {
+  transform: rotateY(180deg);
+  background: #ffffff;
+}
+#memoryApp .m-front img {
+  flex: 1;
+  object-fit: cover;
+  width: 100%;
+  min-height: 0;
+  pointer-events: none;
+  -webkit-user-drag: none;
+  filter: brightness(1.05) contrast(1.05);
+}
+#memoryApp .m-front.text-only {
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle at center, rgba(0, 102, 204, 0.08), transparent), #ffffff;
+}
+#memoryApp .muted {
+  color: var(--muted);
+  font-size: 13px;
+}
+#memoryApp .controls-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+#memoryApp .pill {
+  padding: 8px 10px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  border: 2px solid rgba(0, 0, 0, 0.1);
+  color: #4a5568;
+  font-weight: 700;
+}
+#memoryApp .sr-only {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+#memoryApp .casino-board {
+  --casino-card-w: 220px;
+  --casino-card-h: 310px;
+  --casino-card-gap: 40px;
+  position: fixed;
+  inset: 0;
+  z-index: 9990;
+  background: #f0f0f5;
+  border: 4px solid #ccc;
+  box-sizing: border-box;
+  display: none;
+  overflow: hidden;
+  touch-action: none;
+}
+#memoryApp .casino-controls {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  z-index: 99999;
+  display: flex;
+  gap: 12px;
+}
+#memoryApp .c-card {
+  position: absolute;
+  width: var(--casino-card-w, 220px);
+  height: var(--casino-card-h, 310px);
+  perspective: 1200px;
+  cursor: grab;
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+}
+#memoryApp .c-card:focus,
+#memoryApp .c-card:focus-visible {
+  outline: 3px solid #0056b3;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 2px #ffffff;
+  border-radius: 16px;
+  z-index: 10000 !important;
+}
+#memoryApp .c-card.dragging {
+  cursor: grabbing;
+  transition: none;
+}
+#memoryApp .c-card.auto-washing {
+  transition:
+    top 0.8s ease-in-out,
+    left 0.8s ease-in-out,
+    transform 0.8s ease-in-out;
+}
+
+#memoryApp .c-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2px solid rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  -webkit-user-drag: none;
+}
+#memoryApp .c-front img {
+  flex: 1;
+  object-fit: cover;
+  width: 100%;
+  min-height: 0;
+  pointer-events: none;
+  -webkit-user-drag: none;
+  user-select: none;
+  filter: brightness(1.05) contrast(1.05);
+}
+#memoryApp .c-front .vocab {
+  padding: 18px 12px;
+  text-align: center;
+  font-size: 1.375rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  background: #f0f0f5;
+  color: #000;
+  border-top: 2px solid rgba(0, 0, 0, 0.15);
+  transition: opacity 0.3s;
+  pointer-events: none;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+#memoryApp .c-card:not([data-state='initial']):not([data-state='revealed']) .c-front .vocab {
+  opacity: 0;
+}
+
+#memoryApp .c-back {
+  background: repeating-linear-gradient(45deg, #e0e0e5 0, #e0e0e5 15px, #d0d0d8 15px, #d0d0d8 30px);
+  transform: rotateY(180deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid rgba(0, 0, 0, 0.15);
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.05);
+}
+#memoryApp .c-back::after {
+  content: '✨';
+  font-size: 54px;
+  opacity: 0.4;
+  filter: none;
+}
+#memoryApp {
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+}
+#memoryApp .memory-controls-bar {
+  height: var(--activity-bar-height);
+  padding: 0 380px 0 32px;
+}
+#memoryApp .memory-grid-container {
+  top: var(--activity-bar-height);
+}
+#memoryApp .memory-stats {
+  font-size: 1.125rem;
+  gap: 1.125rem;
+  white-space: nowrap;
+}
+#memoryApp .memory-controls-bar .btn,
+#memoryApp .casino-controls .btn {
+  font-size: 0.875rem;
+  padding: 9px 12px;
+  min-height: 38px;
+  box-sizing: border-box;
+}
+#memoryApp .casino-controls {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--activity-bar-height);
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  padding: 0 380px 0 32px;
+  box-sizing: border-box;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 2px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+#memoryApp .casino-controls .btn {
+  transition:
+    background-color 0.18s,
+    color 0.18s,
+    border-color 0.18s,
+    box-shadow 0.18s,
+    transform 0.18s;
+}
+#memoryApp .casino-review-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 100000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  box-sizing: border-box;
+  background: rgba(15, 23, 42, 0.38);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.22s ease;
+  pointer-events: auto;
+}
+#memoryApp .casino-review-overlay.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+#memoryApp .casino-review-panel {
+  width: min(92vw, 1280px);
+  height: min(62vh, 560px);
+  min-height: min(420px, 90vh);
+  max-height: 90vh;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 3px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  overflow-y: auto;
+  color: #111827;
+}
+#memoryApp .casino-review-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 22px 28px 14px;
+  border-bottom: 2px solid rgba(0, 0, 0, 0.08);
+  background: linear-gradient(180deg, #fff, rgba(247, 250, 252, 0.94));
+}
+#memoryApp .casino-review-header h2 {
+  margin: 0;
+  font-size: clamp(1.5rem, calc(2.4vw * (1rem / 16px)), 2.375rem);
+  line-height: 1.05;
+  color: #111827;
+}
+#memoryApp .casino-review-header p {
+  margin: 8px 0 0;
+  color: #4b5563;
+  font-size: clamp(0.875rem, calc(1.2vw * (1rem / 16px)), 1.125rem);
+  font-weight: 600;
+}
+#memoryApp .casino-review-close {
+  flex: 0 0 auto;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 50%;
+  border: 2px solid rgba(0, 0, 0, 0.12);
+  background: #f8fafc;
+  color: #111827;
+  font-size: 2.125rem;
+  line-height: 1;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
+}
+#memoryApp .casino-review-belt {
+  flex: 1;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 26px 28px;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  cursor: grab;
+  touch-action: pan-x;
+  background: linear-gradient(90deg, rgba(226, 232, 240, 0.72), #f8fafc, rgba(226, 232, 240, 0.72));
+}
+#memoryApp .casino-review-belt.dragging {
+  cursor: grabbing;
+  scroll-behavior: auto;
+}
+#memoryApp .casino-review-belt:focus,
+#memoryApp .casino-review-belt:focus-visible {
+  outline: 3px solid #0056b3;
+  outline-offset: -3px;
+  box-shadow: inset 0 0 0 2px #ffffff;
+}
+#memoryApp .casino-review-belt::-webkit-scrollbar {
+  height: 16px;
+}
+#memoryApp .casino-review-belt::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.08);
+  border-radius: 999px;
+}
+#memoryApp .casino-review-belt::-webkit-scrollbar-thumb {
+  background: rgba(0, 102, 204, 0.55);
+  border-radius: 999px;
+  border: 3px solid rgba(255, 255, 255, 0.75);
+}
+#memoryApp .casino-review-track {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 24px;
+  width: max-content;
+  margin: 0 auto;
+}
+#memoryApp .review-card {
+  flex: 0 0 clamp(210px, 19vw, 285px);
+  height: clamp(280px, 39vh, 390px);
+  border-radius: 22px;
+  background: #fff;
+  border: 3px solid rgba(0, 0, 0, 0.12);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.18);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#memoryApp .review-card img {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  object-fit: contain;
+  background: #f8fafc;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+#memoryApp .review-card .review-vocab {
+  min-height: 64px;
+  padding: 14px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: #eef2f7;
+  border-top: 2px solid rgba(0, 0, 0, 0.1);
+  color: #000;
+  font-size: clamp(1.1875rem, calc(1.8vw * (1rem / 16px)), 1.75rem);
+  line-height: 1.15;
+  font-weight: 900;
+  overflow-wrap: anywhere;
+}
+#memoryApp .casino-review-empty {
+  min-width: 520px;
+  padding: 36px;
+  border-radius: 20px;
+  background: #fff;
+  border: 2px dashed rgba(0, 0, 0, 0.18);
+  color: #374151;
+  font-size: 1.375rem;
+  font-weight: 800;
+  text-align: center;
+}
+#memoryApp .casino-review-footer {
+  padding: 12px 28px 18px;
+  background: rgba(255, 255, 255, 0.98);
+  border-top: 2px solid rgba(0, 0, 0, 0.08);
+  text-align: center;
+  color: #475569;
+  font-size: 1rem;
+  font-weight: 800;
+}
+@media (max-width: 900px) {
+  .activity-controls-bar,
+  #memoryApp .memory-controls-bar,
+  #memoryApp .casino-controls {
+    padding-right: 24px;
+    padding-left: 24px;
+  }
+}
+
+#memoryApp .m-front .word {
+  padding: 16px 12px;
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #000;
+  background: #f0f0f5;
+  border-top: 2px solid rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  word-break: normal;
+  overflow-wrap: normal;
+  white-space: normal;
+  hyphens: none;
+  line-height: 1.3;
+}
+
+#memoryApp .m-front.text-only .word {
+  background: none;
+  border: none;
+  font-size: 1.3125rem;
+  padding: 24px;
+  color: #000;
+  text-shadow: none;
+}
+
+@media (max-width: 360px) {
+  #memoryApp {
+    box-sizing: border-box;
+    overflow-y: auto;
+    padding: 16px 8px;
+  }
+  #memoryApp .app {
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 10px;
+  }
+  #memoryApp .top {
+    width: 100%;
+    box-sizing: border-box;
+  }
+  #memoryApp .panel {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px;
+  }
+  #memoryApp .controls {
+    flex-wrap: wrap;
+  }
+  #memoryApp .action-row {
+    flex-wrap: wrap;
+    margin-left: 0;
+  }
+  #memoryApp .pair {
+    box-sizing: border-box;
+    max-width: 100%;
+  }
+  #memoryApp .thumb {
+    width: 60px;
+    height: 48px;
+    flex-shrink: 0;
+  }
+  #memoryApp .pair input[type='text'] {
+    box-sizing: border-box;
+    flex: 1 1 0px;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 680px) {
+  #memoryApp .memory-board-overlay {
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+  #memoryApp .memory-controls-bar {
+    position: sticky;
+    top: 0;
+    height: auto;
+    min-height: 56px;
+    padding: 8px 12px;
+    flex-wrap: wrap;
+    gap: 8px;
+    box-sizing: border-box;
+    max-width: 100vw;
+  }
+  #memoryApp .memory-controls-bar > div:first-child {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    max-width: 100%;
+  }
+  #memoryApp .memory-stats {
+    font-size: 0.875rem;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    white-space: normal;
+  }
+  #memoryApp .memory-controls-bar .btn {
+    font-size: 0.875rem;
+    padding: 8px 10px;
+    min-height: 36px;
+    height: auto;
+  }
+  #memoryApp .memory-grid-container {
+    position: relative;
+    top: 0;
+    bottom: auto;
+    left: 0;
+    right: 0;
+    min-height: auto;
+    padding: 12px 8px 32px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    overflow: visible;
+    box-sizing: border-box;
+  }
+  #memoryApp #gameGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    max-width: 100%;
+    box-sizing: border-box;
+    gap: 10px;
+    padding: 4px;
+    align-items: stretch;
+  }
+  #memoryApp .m-card {
+    width: 100% !important;
+    height: auto !important;
+    min-width: 0;
+    min-height: 140px;
+    box-sizing: border-box;
+  }
+  #memoryApp .m-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 100%;
+  }
+  #memoryApp .m-front {
+    position: relative;
+    width: 100%;
+    height: auto;
+    min-height: 140px;
+  }
+  #memoryApp .m-front.text-only .word {
+    font-size: 1rem;
+    padding: 8px 6px;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+    box-sizing: border-box;
+  }
+  #memoryApp .m-back {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-width: 4px;
+  }
+  #memoryApp .m-card:focus,
+  #memoryApp .m-card:focus-visible {
+    outline: 3px solid #0056b3;
+    outline-offset: -1px;
+    box-shadow: 0 0 0 2px #ffffff;
+  }
+}
+
+@media (max-width: 480px) {
+  #memoryApp #gameGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 900px) {
+  #memoryApp .casino-controls {
+    height: auto;
+    min-height: 0;
+    padding: 6px 8px;
+    gap: 4px;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    top: min(
+      clamp(0px, calc((560px - 100vw) * 100), 132px),
+      clamp(0px, calc((1rem - 17px) * 100), 132px)
+    );
+  }
+  #memoryApp .casino-controls .btn {
+    font-size: 0.8125rem;
+    padding: 6px 7px;
+    min-height: 34px;
+    line-height: 1.15;
+  }
+  #memoryApp .c-front .vocab {
+    font-size: 0.6875rem;
+    padding: 0.25rem 0.375rem;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+  #memoryApp .casino-review-overlay {
+    padding: 10px;
+  }
+  #memoryApp .casino-review-panel {
+    box-sizing: border-box;
+  }
+  #memoryApp .casino-review-header {
+    padding: 12px 16px 10px;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  #memoryApp .casino-review-belt {
+    flex: 1 0 auto;
+    padding: 12px 14px;
+  }
+  #memoryApp .review-card {
+    flex: 0 0 clamp(160px, 44vw, 240px);
+    height: clamp(160px, 38vh, 300px);
+  }
+  #memoryApp .review-card .review-vocab {
+    min-height: 44px;
+    padding: 8px 10px;
+  }
+  #memoryApp .casino-review-empty {
+    min-width: 0;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 20px;
+  }
+  #memoryApp .casino-review-footer {
+    padding: 8px 14px 12px;
+    flex-shrink: 0;
+  }
+}

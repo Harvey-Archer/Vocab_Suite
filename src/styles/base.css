@@ -1,0 +1,97 @@
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden; /* Main window shouldn't scroll, let apps handle it */
+  font-family:
+    Inter,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    'Helvetica Neue',
+    Arial;
+}
+
+:root {
+  --bg-1: #0b1020;
+  --bg-2: #071028;
+  --glass: rgba(255, 255, 255, 0.04);
+  --muted: #9aa7c7;
+  --accent: #6be7ff;
+  --accent-2: #7a5cff;
+  --neon: linear-gradient(90deg, var(--accent), var(--accent-2));
+  --card-size: 120px;
+  --gap: 14px;
+  --radius: 14px;
+  --glass-border: rgba(255, 255, 255, 0.06);
+  --glass-highlight: rgba(255, 255, 255, 0.02);
+  --glass-strong: rgba(255, 255, 255, 0.06);
+  --glass-blur: 8px;
+  --shadow: 0 8px 30px rgba(2, 6, 23, 0.6);
+  --glass-padding: 14px;
+  font-family:
+    Inter,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    'Helvetica Neue',
+    Arial;
+  color-scheme: dark;
+}
+
+h1 {
+  font-size: 20px;
+  margin: 0;
+  color: #eaf6ff;
+  letter-spacing: 0.2px;
+}
+
+:root {
+  --scr-bg: #fff7e6;
+  --scr-card1: #ffd6a5;
+  --scr-card2: #ffd3e0;
+  --scr-card3: #cfe8ff;
+  --scr-accent: #ff6f61;
+  --scr-accent-dark: #ff3b2e;
+  --scr-text: #2b2b2b;
+  --scr-muted: #6b6b6b;
+  --scr-teacher-bg: rgba(255, 255, 255, 0.85);
+}
+
+:root {
+  --app-version: '3.1.1';
+  --activity-bar-height: 68px;
+}
+
+body.activity-bar-mode #appSwitcher {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%) translateY(-12px);
+  visibility: hidden;
+}
+
+#aboutModal:not(.hidden) {
+  visibility: visible;
+  transition: opacity 0.2s ease;
+}
+
+.btn:focus-visible {
+  outline: 3px solid #0056b3;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
