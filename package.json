@@ -1,0 +1,32 @@
+{
+  "name": "vocab-suite-v3",
+  "version": "3.1.1",
+  "private": true,
+  "type": "module",
+  "description": "Modular refactoring of Classroom Vocabulary Game Suite",
+  "engines": {
+    "node": ">=22.18.0 <23",
+    "npm": ">=10.9.3 <11"
+  },
+  "scripts": {
+    "build": "vite build && node scripts/reorder-css.cjs && npm run verify:build",
+    "verify:build": "node scripts/verify-build.js",
+    "verify:utilities": "node scripts/verify-utilities.js",
+    "verify:workspace": "node scripts/verify-workspace.cjs",
+    "test": "vitest run",
+    "test:baseline": "vitest run --project baseline",
+    "test:e2e:baseline": "npx playwright test --project=baseline",
+    "test:e2e:build": "set VOCAB_TEST_TARGET=dist&& npx playwright test --project=baseline",
+    "lint": "eslint .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.62.1",
+    "eslint": "^10.8.1",
+    "prettier": "^3.9.6",
+    "vite": "^8.2.1",
+    "vite-plugin-singlefile": "^2.3.3",
+    "vitest": "^4.1.10"
+  }
+}
